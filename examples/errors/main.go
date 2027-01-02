@@ -27,7 +27,7 @@ func run(ctx context.Context, client *shrinkee.Client) error {
 	case err == nil:
 		return nil
 	case errors.As(err, &apiErr) && apiErr.Status == 402:
-		log.Println("Check the API plan and the card: https://shrinkee.com/dashboard/billing")
+		log.Println("API billing or a card is needed: https://shrinkee.com/dashboard/billing")
 	case errors.As(err, &apiErr):
 		log.Printf("%d %s: %s (request %s)", apiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)
 	default:

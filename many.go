@@ -81,7 +81,7 @@ func (o ManyOptions) job() (job, error) {
 // ProcessMany optimizes or resizes many images, one request each. Results arrive in the order the images finish.
 //
 // Read the channel to the end, or cancel the context. The input is read only as slots free up, and a file over
-// 50 MiB fails without a request. After a 401, 402, 403 or DAILY_CAP_REACHED no more files are sent: the rest get
+// 50 MiB fails without a request. After a 401, 402, 403 or DAILY_CAP_REACHED no new files are started: the rest get
 // ABORTED_AFTER_FATAL. The error is for refused options; a file that fails is a FileResult of its own.
 func (c *Client) ProcessMany(ctx context.Context, files Files, options ManyOptions) (<-chan FileResult, error) {
 	job, err := options.job()
